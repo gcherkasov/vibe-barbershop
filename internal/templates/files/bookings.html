@@ -1,0 +1,47 @@
+{{define "content"}}
+<section class="max-w-5xl mx-auto px-6 py-12">
+    <div class="flex items-end justify-between mb-8">
+        <div>
+            <h1 class="font-display text-4xl font-bold">All bookings</h1>
+            <p class="text-stone-600 mt-1">Sorted by newest first.</p>
+        </div>
+        <a href="/book" class="btn-primary">New booking</a>
+    </div>
+
+    {{if .Bookings}}
+    <div class="overflow-hidden rounded-xl border border-stone-200 bg-white">
+        <table class="min-w-full text-sm">
+            <thead class="bg-stone-100 text-stone-600 uppercase text-xs tracking-wide">
+                <tr>
+                    <th class="px-4 py-3 text-left">#</th>
+                    <th class="px-4 py-3 text-left">Customer</th>
+                    <th class="px-4 py-3 text-left">Service</th>
+                    <th class="px-4 py-3 text-left">Barber</th>
+                    <th class="px-4 py-3 text-left">Date</th>
+                    <th class="px-4 py-3 text-left">Time</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200">
+                {{range .Bookings}}
+                <tr class="hover:bg-stone-50">
+                    <td class="px-4 py-3 font-mono text-stone-500">{{.ID}}</td>
+                    <td class="px-4 py-3">
+                        <div class="font-medium text-stone-900">{{.CustomerName}}</div>
+                        <div class="text-xs text-stone-500">{{.CustomerPhone}}</div>
+                    </td>
+                    <td class="px-4 py-3">{{.ServiceName}}</td>
+                    <td class="px-4 py-3">{{.StaffName}}</td>
+                    <td class="px-4 py-3">{{.BookingDate}}</td>
+                    <td class="px-4 py-3">{{.StartTime}} – {{.EndTime}}</td>
+                </tr>
+                {{end}}
+            </tbody>
+        </table>
+    </div>
+    {{else}}
+    <div class="rounded-xl border border-dashed border-stone-300 p-12 text-center">
+        <p class="text-stone-600">No bookings yet. <a href="/book" class="text-amber-600 underline">Be the first.</a></p>
+    </div>
+    {{end}}
+</section>
+{{end}}

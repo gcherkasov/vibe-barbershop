@@ -1,0 +1,51 @@
+{{define "content"}}
+<section class="bg-stone-900 text-white">
+    <div class="max-w-5xl mx-auto px-6 py-24 sm:py-32">
+        <p class="uppercase tracking-widest text-xs text-amber-500 mb-4 font-semibold">Est. 2019 · Downtown</p>
+        <h1 class="font-display text-5xl sm:text-6xl font-bold leading-tight max-w-3xl">
+            Sharp cuts. Classic craft. <span class="text-amber-500">No fuss.</span>
+        </h1>
+        <p class="mt-6 text-lg text-stone-300 max-w-2xl">
+            Three barbers, one chair each, and twenty years of combined experience.
+            Book a slot online in under a minute — we'll take it from there.
+        </p>
+        <div class="mt-10">
+            <a href="/book" class="btn-primary">Book an appointment →</a>
+        </div>
+    </div>
+</section>
+
+<section class="max-w-5xl mx-auto px-6 py-16">
+    <div class="flex items-end justify-between mb-8">
+        <h2 class="font-display text-3xl font-bold">Services</h2>
+        <a href="/book" class="text-sm font-medium text-stone-600 hover:text-stone-900">Book now →</a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {{range .Services}}
+        <div class="bg-white rounded-xl border border-stone-200 p-6 hover:border-amber-500 hover:shadow-sm transition">
+            <div class="flex items-baseline justify-between">
+                <h3 class="font-semibold text-lg">{{.Name}}</h3>
+                <span class="font-display text-xl font-bold">{{.PriceDisplay}}</span>
+            </div>
+            <p class="text-sm text-stone-500 mt-2">{{.DurationMin}} minutes</p>
+        </div>
+        {{end}}
+    </div>
+</section>
+
+<section class="max-w-5xl mx-auto px-6 pb-16">
+    <h2 class="font-display text-3xl font-bold mb-8">Meet the team</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        {{range .Staff}}
+        <div class="bg-white rounded-xl border border-stone-200 p-6">
+            <div class="w-14 h-14 rounded-full bg-stone-900 text-white flex items-center justify-center font-display text-xl font-bold">
+                {{slice .Name 0 1}}
+            </div>
+            <h3 class="font-semibold text-lg mt-4">{{.Name}}</h3>
+            <p class="text-xs uppercase tracking-wide text-amber-600 font-semibold mt-1">{{.Title}}</p>
+            <p class="text-sm text-stone-600 mt-3 leading-relaxed">{{.Bio}}</p>
+        </div>
+        {{end}}
+    </div>
+</section>
+{{end}}

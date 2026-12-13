@@ -1,0 +1,78 @@
+{{define "content"}}
+<section class="max-w-2xl mx-auto px-6 py-12">
+    <h1 class="font-display text-4xl font-bold">Book your visit</h1>
+    <p class="text-stone-600 mt-2">Pick a service, a barber, and a time that works for you.</p>
+
+    {{if .Errors}}
+    <div class="mt-6 rounded-lg border border-red-200 bg-red-50 p-4">
+        <p class="font-semibold text-red-800 text-sm">Please fix the following:</p>
+        <ul class="mt-2 list-disc pl-5 text-sm text-red-700">
+            {{range .Errors}}<li>{{.}}</li>{{end}}
+        </ul>
+    </div>
+    {{end}}
+
+    <form method="POST" action="/book" class="mt-8 space-y-5 bg-white rounded-xl border border-stone-200 p-6 sm:p-8">
+        <div>
+            <label for="service_id">Service</label>
+            <select id="service_id" name="service_id" required>
+                <option value="">— choose a service —</option>
+                {{range .Services}}
+                <option value="{{.ID}}" {{if eq $.Form.ServiceID .ID}}selected{{end}}>
+                    {{.Name}} · {{.PriceDisplay}} · {{.DurationMin}} min
+                </option>
+                {{end}}
+            </select>
+        </div>
+
+        <div>
+            <label for="staff_id">Barber</label>
+            <select id="staff_id" name="staff_id" required>
+                <option value="">— choose a barber —</option>
+                {{range .Staff}}
+                <option value="{{.ID}}" {{if eq $.Form.StaffID .ID}}selected{{end}}>
+                    {{.Name}} — {{.Title}}
+                </option>
+                {{end}}
+            </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date" required
+                       value="{{.Form.Date}}"
+                       min="{{.MinDate}}" max="{{.MaxDate}}">
+                <p class="text-xs text-stone-500 mt-1">Open Mon–Sat, up to 14 days ahead.</p>
+            </div>
+            <div>
+                <label for="time">Time</label>
+                <select id="time" name="time" required>
+                    <option value="">— pick a time —</option>
+                    {{range .TimeSlots}}
+                    <option value="{{.}}" {{if eq $.Form.Time .}}selected{{end}}>{{.}}</option>
+                    {{end}}
+                </select>
+                <p class="text-xs text-stone-500 mt-1">Already-booked slots are hidden on submit.</p>
+            </div>
+        </div>
+
+        <div>
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" required
+                   minlength="2" maxlength="50"
+                   value="{{.Form.Name}}" placeholder="Pat Morgan">
+        </div>
+
+        <div>
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" required
+                   value="{{.Form.Phone}}" placeholder="+1 555 012 3456">
+        </div>
+
+        <div class="pt-2">
+            <button type="submit" class="btn-primary w-full sm:w-auto">Confirm booking</button>
+        </div>
+    </form>
+</section>
+{{end}}

@@ -1,0 +1,54 @@
+{{define "layout"}}<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{.Title}} — The Vibe Barbershop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #d97706; }
+        html, body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .btn-primary {
+            background: #111827; color: #fff; padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem; font-weight: 600; transition: all 0.15s;
+            display: inline-block;
+        }
+        .btn-primary:hover { background: #d97706; transform: translateY(-1px); }
+        .btn-primary:disabled { opacity: 0.5; cursor: wait; }
+        label { display: block; font-weight: 500; color: #374151; margin-bottom: 0.375rem; }
+        input, select {
+            width: 100%; padding: 0.625rem 0.75rem;
+            border: 1px solid #d1d5db; border-radius: 0.5rem;
+            background: #fff; font-size: 1rem;
+        }
+        input:focus, select:focus { outline: none; border-color: #d97706; box-shadow: 0 0 0 3px rgba(217,119,6,.15); }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900 min-h-screen flex flex-col">
+<header class="border-b border-stone-200 bg-white">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="/" class="font-display text-xl font-bold tracking-tight">The Vibe<span style="color:var(--accent)">.</span></a>
+        <nav class="flex items-center gap-6 text-sm font-medium text-stone-600">
+            <a href="/" class="hover:text-stone-900">Home</a>
+            <a href="/book" class="hover:text-stone-900">Book</a>
+            <a href="/bookings" class="hover:text-stone-900">Bookings</a>
+        </nav>
+    </div>
+</header>
+
+<main class="flex-1">
+    {{template "content" .}}
+</main>
+
+<footer class="border-t border-stone-200 bg-white mt-16">
+    <div class="max-w-5xl mx-auto px-6 py-8 text-sm text-stone-500 flex flex-col sm:flex-row justify-between gap-2">
+        <div>© The Vibe Barbershop · 123 Main St · Open daily 10:00–19:00</div>
+        <div>Walk-ins welcome · <a href="/book" class="underline hover:text-stone-900">Book online</a></div>
+    </div>
+</footer>
+</body>
+</html>{{end}}
